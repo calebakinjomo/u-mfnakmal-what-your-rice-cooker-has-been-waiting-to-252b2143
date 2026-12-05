@@ -48,6 +48,15 @@ const TWISTS: string[] = [
 ];
 
 function buildLine(): string {
+  // All four fragment lists share one index, so they must stay the same
+  // length; a mismatch would silently pick undefined from a shorter one.
+  if (
+    OPENINGS.length !== OBSERVATIONS.length ||
+    OBSERVATIONS.length !== DETAILS.length ||
+    DETAILS.length !== TWISTS.length
+  ) {
+    throw new Error("fragment lists must all have the same length");
+  }
   const i = pickIndex(SEED, OBSERVATIONS.length);
   const raw =
     OPENINGS[i] + OBSERVATIONS[i] + ", " + DETAILS[i] + ". " + TWISTS[i];
